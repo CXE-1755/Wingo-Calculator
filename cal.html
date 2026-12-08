@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINGO SIGNAL BOT</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 28px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        h2 {
+            font-size: 18px;
+            text-align: center;
+            color: #f0f6fc;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #58a6ff;
+        }
+
+        input::placeholder {
+            letter-spacing: normal;
+            font-size: 14px;
+            color: #484f58;
+        }
+
+        button {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #238636;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        .output-box {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: 1px;
+        }
+
+        .small {
+            color: #ff4d4d;
+        }
+
+        .big {
+            color: #00e676;
+        }
+
+        .error {
+            color: #ff7b72;
+            font-size: 14px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>WINGO BOT</h2>
+
+        <input type="text" id="numInput" maxlength="5" inputmode="numeric" placeholder="Enter First 5 Series "
+            autofocus>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div id="outputBox" class="output-box">Ready</div>
+    </div>
+
+    <script>
+        const inputEl = document.getElementById("numInput");
+        const outputEl = document.getElementById("outputBox");
+
+        inputEl.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                calculate();
+            }
+        });
+
+        function calculate() {
+            const raw = inputEl.value.trim();
+
+            if (!/^\d{5}$/.test(raw)) {
+                outputEl.className = "output-box error";
+                outputEl.textContent = "Enter exactly 5 digits";
+                return;
+            }
+
+            const total = raw.split('').reduce((sum, digit) => sum + Number(digit), 0);
+            const result = total > 0 ? ((total - 1) % 9) + 1 : 0;
+            const isSmall = result < 5;
+
+            outputEl.className = `output-box ${isSmall ? 'small' : 'big'}`;
+            outputEl.textContent = `${result} — ${isSmall ? 'SMALL' : 'BIG'}`;
+
+            inputEl.select();
+        }
+    </script>
+
+</body>
+
+</html>
